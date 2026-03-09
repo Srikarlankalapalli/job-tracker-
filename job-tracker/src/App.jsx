@@ -7,7 +7,11 @@ const defaultForm = {
   company: '',
   location: '',
   status: 'Applied',
+  appliedIn: '',
+  implementedPartner: '',
+  endClient: '',
   link: '',
+  resumeUrl: '',
   jd: '',
   notes: ''
 }
@@ -65,7 +69,7 @@ export default function App() {
   const filteredJobs = useMemo(() => {
     return jobs
       .filter((job) => {
-        const searchText = `${job.role} ${job.company} ${job.location} ${job.jd} ${job.notes}`.toLowerCase()
+      const searchText = `${job.role} ${job.company} ${job.location} ${job.appliedIn} ${job.implementedPartner} ${job.endClient} ${job.jd} ${job.notes}`.toLowerCase()
         const matchesQuery = searchText.includes(query.toLowerCase())
         const matchesStatus = statusFilter === 'All' ? true : job.status === statusFilter
         return matchesQuery && matchesStatus
@@ -110,15 +114,19 @@ export default function App() {
   }
 
   const handleEdit = (job) => {
-    setForm({
-      role: job.role,
-      company: job.company,
-      location: job.location,
-      status: job.status,
-      link: job.link,
-      jd: job.jd,
-      notes: job.notes
-    })
+      setForm({
+        role: job.role,
+        company: job.company,
+        location: job.location,
+        status: job.status,
+        appliedIn: job.appliedIn,
+        implementedPartner: job.implementedPartner,
+        endClient: job.endClient,
+        link: job.link,
+        resumeUrl: job.resumeUrl,
+        jd: job.jd,
+        notes: job.notes
+      })
     setEditingId(job.id)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -229,6 +237,41 @@ export default function App() {
                 <Select label="Status" name="status" value={form.status} onChange={handleChange} options={statusOptions} />
               </div>
 
+              <div className="grid gap-4 md:grid-cols-2">
+                <Input
+                  label="Applied in"
+                  name="appliedIn"
+                  value={form.appliedIn}
+                  onChange={handleChange}
+                  placeholder="LinkedIn, Referral, Company site..."
+                />
+                <Input
+                  label="Implemented partner"
+                  name="implementedPartner"
+                  value={form.implementedPartner}
+                  onChange={handleChange}
+                  placeholder="Recruiting partner or agency"
+                />
+              </div>
+
+              <div className="grid gap-4 md:grid-cols-2">
+                <Input
+                  label="End client"
+                  name="endClient"
+                  value={form.endClient}
+                  onChange={handleChange}
+                  placeholder="Final hiring company or division"
+                />
+                <Input
+                  label="Resume URL"
+                  name="resumeUrl"
+                  type="url"
+                  value={form.resumeUrl}
+                  onChange={handleChange}
+                  placeholder="https://example.com/resume.pdf"
+                />
+              </div>
+
               <Input label="Job link" name="link" value={form.link} onChange={handleChange} placeholder="Paste job URL here" />
 
               <TextArea
@@ -299,6 +342,12 @@ export default function App() {
                         </button>
                         <p className="mt-1 text-slate-300">
                           {job.company} • {job.location || 'Location not added'}
+                        </p>
+                        <p className="mt-1 text-sm text-slate-200">
+                          Applied in: {job.appliedIn || 'Not specified'}
+                        </p>
+                        <p className="text-sm text-slate-400">
+                          Partner: {job.implementedPartner || '—'} • Client: {job.endClient || '—'}
                         </p>
                         <p className="mt-2 text-sm text-slate-400">
                           Applied: {formatDay(job.appliedAt)} • Last updated: {formatDateTime(job.updatedAt)}
@@ -399,6 +448,21 @@ export default function App() {
                 </div>
 
                 <div className="rounded-3xl border border-white/10 bg-slate-950/40 p-5">
+                  <h3 className="mb-3 text-lg font-semibold text-cyan-300">Application context</h3>
+                  <div className="space-y-2 text-sm text-slate-300">
+                    <p>
+                      <span className="text-slate-400">Applied in:</span> {selectedJob.appliedIn || 'Not specified'}
+                    </p>
+                    <p>
+                      <span className="text-slate-400">Partner:</span> {selectedJob.implementedPartner || '—'}
+                    </p>
+                    <p>
+                      <span className="text-slate-400">End client:</span> {selectedJob.endClient || '—'}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="rounded-3xl border border-white/10 bg-slate-950/40 p-5">
                   <h3 className="mb-3 text-lg font-semibold text-cyan-300">Job Link</h3>
                   {selectedJob.link ? (
                     <a
@@ -409,8 +473,45 @@ export default function App() {
                     >
                       {selectedJob.link}
                     </a>
+                    ) : (
+                      <p className="text-sm text-slate-400">No job link added.</p>
+                    )}
+                  </div>
+                <div className="rounded-3xl border border-white/10 bg-slate-950/40 p-5">
+                  <h3 className="mb-3 text-lg font-semibold text-cyan-300">Resume</h3>
+                  {selectedJob.resumeUrl ? (
+                    <div className="space-y-3">
+                      <div className="h-56 overflow-hidden rounded-2xl border border-white/10 bg-slate-950/50">
+                        <iframe
+                          src={selectedJob.resumeUrl}
+                          title="Resume preview"
+                          className="h-full w-full"
+                          loading="lazy"
+                        />
+                      </div>
+                      <div className="flex flex-wrap gap-3">
+                        <a
+                          href={selectedJob.resumeUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="rounded-2xl border border-cyan-400/30 px-4 py-2 text-sm text-cyan-300 transition hover:border-cyan-400 hover:text-cyan-200"
+                        >
+                          Open preview
+                        </a>
+                        <a
+                          href={selectedJob.resumeUrl}
+                          download
+                          className="rounded-2xl border border-white/10 px-4 py-2 text-sm text-slate-200 transition hover:border-white hover:text-white"
+                        >
+                          Download resume
+                        </a>
+                      </div>
+                      <p className="text-xs text-slate-500">
+                        Preview embeds the file inline; download only if needed.
+                      </p>
+                    </div>
                   ) : (
-                    <p className="text-sm text-slate-400">No job link added.</p>
+                    <p className="text-sm text-slate-400">No resume link added.</p>
                   )}
                 </div>
               </div>
