@@ -1,0 +1,18 @@
+[
+  {
+    "id": "sample-1",
+    "role": "Senior Backend Engineer",
+    "company": "Acme Corp",
+    "location": "Remote",
+    "status": "Interviewing",
+    "appliedIn": "LinkedIn",
+    "implementedPartner": "TopTier Staffing",
+    "endClient": "Acme Corp",
+    "link": "https://example.com/jobs/123",
+    "resumeUrl": "https://example.com/resume.pdf",
+    "jd": "Build scalable APIs, own data pipelines, and improve service reliability.",
+    "notes": "Recruiter: Jane Doe. Follow-up on March 18.",
+    "appliedAt": "2026-03-10T10:15:00.000Z",
+    "updatedAt": "2026-03-10T10:15:00.000Z"
+  }
+]

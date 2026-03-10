@@ -42,7 +42,23 @@ export default function App() {
       } catch {
         setJobs([])
       }
+      return
     }
+
+    const loadSeed = async () => {
+      try {
+        const response = await fetch('/data.json')
+        if (!response.ok) return
+        const seed = await response.json()
+        if (Array.isArray(seed) && seed.length > 0) {
+          setJobs(seed)
+        }
+      } catch {
+        // No seed available or invalid JSON
+      }
+    }
+
+    loadSeed()
   }, [])
 
   useEffect(() => {

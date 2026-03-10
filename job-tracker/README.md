@@ -36,3 +36,4 @@ npm run deploy
 - Modal detail view for full JD and notes
 - Dashboard stats including today's count
 - Persistent browser storage with `localStorage`
+- Optional public seed data via `public/data.json` (loaded only when localStorage is empty)
